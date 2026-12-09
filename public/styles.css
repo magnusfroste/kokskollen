@@ -1,0 +1,118 @@
+:root{
+  --papper:#f7f2e6; --text:#2f2a24; --accent:#2f7d5b; --mork:#1f5a40;
+  --ljus:#d8e8df; --stjarn:#e8b53a; --fel:#c0563b; --kort:#fffdf7; --kant:#e3d9c6;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{height:100%;margin:0}
+body{
+  background:var(--papper); color:var(--text);
+  font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  overflow:hidden; overscroll-behavior:none; touch-action:manipulation;
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit}
+
+/* ---------- HUD ---------- */
+.hud{position:fixed;top:0;left:0;right:0;z-index:20;pointer-events:none}
+.hud-rad{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px 6px calc(92px + env(safe-area-inset-left));
+}
+.hud-prickar{display:flex;gap:7px;flex:1}
+.hud-prickar i{
+  width:13px;height:13px;border-radius:50%;background:#e0d6c2;
+  border:2px solid #cfc3ab;display:block;transition:background .2s
+}
+.hud-prickar i.klar{background:var(--accent);border-color:var(--mork)}
+.hud-prickar i.nu{background:var(--stjarn);border-color:#b98d1d}
+.hud-stjarnor{font-weight:700;font-size:20px;color:#8a6a12;white-space:nowrap}
+.hud-knapp{
+  pointer-events:auto;width:52px;height:52px;min-width:52px;min-height:52px;
+  border:2px solid var(--kant);border-radius:14px;background:var(--kort);
+  font-size:24px;line-height:1;cursor:pointer;
+}
+
+/* ---------- Spelplan ---------- */
+#spela{
+  position:fixed;inset:0;display:grid;
+  grid-template-rows:auto minmax(0,1fr) auto auto;
+  padding:90px 18px 14px;
+  gap:10px;
+}
+.fraga{
+  margin:0;font-size:clamp(19px,2.1vw,26px);line-height:1.3;font-weight:600;
+  max-width:min(920px,calc(100% - 96px));
+}
+.scenruta{min-height:0;display:flex;align-items:center;justify-content:center}
+#scen{width:100%;height:100%;max-height:100%;display:block}
+.svarsrad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.svarskort{
+  min-height:76px;padding:14px 12px;border-radius:16px;border:3px solid var(--kant);
+  background:var(--kort);font-size:clamp(16px,1.6vw,21px);line-height:1.25;
+  font-weight:600;cursor:pointer;text-align:center;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .12s,border-color .15s,background .15s;
+}
+.svarskort:active{transform:scale(.97)}
+.svarskort.ratt{border-color:var(--accent);background:#e9f5ee}
+.svarskort.fel{border-color:var(--fel);background:#fbece7;animation:skaka .3s}
+.svarskort.puls{animation:puls 1s infinite}
+@keyframes skaka{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgba(47,125,91,.55)}50%{box-shadow:0 0 0 10px rgba(47,125,91,0)}}
+.forklaringsrad{display:flex;flex-direction:column;gap:10px;align-items:center}
+.forklaring{
+  margin:0;max-width:900px;font-size:clamp(16px,1.5vw,20px);line-height:1.35;
+  background:#fff8e8;border-left:6px solid var(--stjarn);border-radius:10px;
+  padding:10px 14px;
+}
+.nasta{
+  min-height:60px;min-width:220px;padding:0 34px;border-radius:16px;border:none;
+  background:var(--accent);color:#fff;font-size:22px;font-weight:700;cursor:pointer;
+}
+
+/* ---------- Start och slut ---------- */
+.start,.slut{
+  position:fixed;inset:0;background:var(--papper);overflow:auto;
+  display:flex;align-items:center;justify-content:center;padding:24px;
+}
+.start-inner,.slut-inner{max-width:620px;text-align:center}
+.kotten-ram{width:132px;height:132px;margin:0 auto 6px}
+.kotten-ram svg{width:100%;height:100%;display:block}
+.start h1{margin:0 0 10px;font-size:clamp(32px,4.4vw,46px);color:var(--mork)}
+.ingress{margin:0 auto 22px;font-size:clamp(17px,1.9vw,21px);line-height:1.45;max-width:520px}
+.spela-knapp{
+  min-height:68px;min-width:230px;padding:0 44px;border-radius:20px;border:none;
+  background:var(--accent);color:#fff;font-size:26px;font-weight:700;cursor:pointer;
+  box-shadow:0 4px 0 var(--mork);
+}
+.spela-knapp:active{transform:translateY(3px);box-shadow:0 1px 0 var(--mork)}
+.start-niva{margin:18px 0 0;font-size:15px;color:#6d6455}
+.vuxen{margin:26px auto 0;max-width:560px;text-align:left;font-size:15px;line-height:1.5;color:#4a4438}
+.vuxen summary{cursor:pointer;font-weight:700;color:var(--mork);padding:8px 0}
+.vuxen p{margin:8px 0}
+.meta{font-size:13px;color:#8a8172}
+.slut h2{margin:0 0 6px;font-size:clamp(28px,4vw,40px);color:var(--mork)}
+.slutstjarnor{font-size:30px;font-weight:700;color:#8a6a12;margin:6px 0 10px}
+.slutrad{font-size:19px;margin:0 0 24px}
+
+/* ---------- Smala skärmar ---------- */
+@media (max-width:560px){
+  #spela{padding:88px 10px 10px;gap:8px}
+  .fraga{max-width:calc(100% - 84px);font-size:18px}
+  .svarsrad{grid-template-columns:1fr;gap:8px}
+  .svarskort{min-height:56px;padding:9px 12px;font-size:17px;border-width:2px}
+  .scenruta{max-height:34vh}
+  .forklaring{font-size:16px;padding:8px 10px}
+  .nasta{min-height:56px;width:100%}
+  .hud-rad{padding:6px 10px 4px calc(88px + env(safe-area-inset-left))}
+  .hud-knapp{width:48px;height:48px;min-width:48px;min-height:48px;font-size:22px}
+}
+@media (max-height:520px) and (min-width:600px){
+  #spela{padding-top:84px;gap:6px}
+  .svarskort{min-height:58px;padding:8px 10px}
+  .nasta{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kökskollen">
+<rect width="512" height="512" rx="112" fill="#2f7d5b"/>
+<rect x="230" y="62" width="52" height="286" rx="26" fill="#fdf8ec"/>
+<rect x="241" y="180" width="30" height="168" rx="15" fill="#c0563b"/>
+<circle cx="256" cy="400" r="46" fill="#c0563b"/>
+<rect x="290" y="110" width="26" height="11" rx="5" fill="#fdf8ec"/>
+<rect x="290" y="160" width="26" height="11" rx="5" fill="#fdf8ec"/>
+<rect x="290" y="210" width="26" height="11" rx="5" fill="#fdf8ec"/>
+</svg>

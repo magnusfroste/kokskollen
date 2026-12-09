@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kökskollen – håll maten säker</title>
+<meta name="description" content="Tvätta händerna, håll koll på kylen och temperaturen. Femton frågor om livsmedelshygien i tre nivåer, hem- och konsumentkunskap åk 4–6.">
+<meta property="og:title" content="Kökskollen – håll maten säker">
+<meta property="og:description" content="Var ska kycklingen ligga i kylen, och hur varmt ska det vara? Femton frågor om mat och hygien i köket.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kokskollen.shipholm.dev/kort.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kokskollen.shipholm.dev/">
+<meta name="skolappar:kotten" content="top-left">
+<meta name="skolappar:version" content="1">
+<meta name="skolappar:updated" content="2026-12-09">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+
+<header class="hud" id="hud" hidden>
+  <div class="hud-rad">
+    <span class="hud-prickar" id="hudprickar" role="status" aria-label="Frågor i nivån"></span>
+    <span class="hud-stjarnor" id="stjarnrad" role="status">★ 0</span>
+    <button class="hud-knapp" id="ljudknapp" aria-label="Stäng av ljud">🔊</button>
+  </div>
+</header>
+
+<main id="spela" hidden>
+  <h1 class="fraga" id="fraga"></h1>
+  <div class="scenruta">
+    <svg id="scen" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"></svg>
+  </div>
+  <div class="svarsrad" id="svar"></div>
+  <div class="forklaringsrad">
+    <p class="forklaring" id="forklaring" hidden></p>
+    <button class="nasta" id="nasta" hidden>Nästa</button>
+  </div>
+</main>
+
+<section class="start" id="start">
+  <div class="start-inner">
+    <div class="kotten-ram" id="kottenstart" aria-hidden="true"></div>
+    <h1>Kökskollen</h1>
+    <p class="ingress">Håll maten säker i köket. Tvätta händerna, kyl maten rätt och håll koll på temperaturen.</p>
+    <button class="spela-knapp" id="spelaknapp">Spela</button>
+    <p class="start-niva">Tre nivåer · femton frågor · stjärnor för den som svarar rätt direkt</p>
+
+    <details class="vuxen">
+      <summary>För dig som är vuxen</summary>
+      <p><strong>Vad appen tränar:</strong> livsmedelshygien – handtvätt, rena redskap, kyl- och frysförvaring och de temperaturer som gäller vid tillagning, varmhållning och nedkylning. Varje fråga har en ritad scen, tre svarskort och en skriven och uppläst förklaring.</p>
+      <p><strong>Lgr22, hem- och konsumentkunskap åk 1–6:</strong> ”Hygien och livsmedelssäkerhet i samband med hantering, tillagning och förvaring av livsmedel.” (HKK.1-6.1.6) och ”Rutiner och metoder för rengöring.” (HKK.1-6.3.5).</p>
+      <p><strong>Källor:</strong> Livsmedelsverket, <em>Förvaring av kylvaror</em> och <em>Temperatur</em> (kyl 4 °C, frys −18 °C, tillagning och återupphettning 70 °C, varmhållning minst 60 °C, nedkylning till under 8 °C inom sex timmar, bakterierna trivs mellan 8 och 60 °C). Folkhälsomyndigheten om handtvätt i 20 sekunder med tvål och vatten.</p>
+      <p><strong>Så funkar det:</strong> rätt svar på första försöket ger en stjärna. Fel svar kostar ingenting – du får en ledtråd och sedan pulserar rätt kort. Ingen klocka, inget som tar slut, ingen inloggning och inga länkar ut.</p>
+      <p class="meta">Version 1 · uppdaterad 2026-12-09</p>
+    </details>
+  </div>
+</section>
+
+<section class="slut" id="niva" hidden>
+  <div class="slut-inner">
+    <div class="kotten-ram" id="kottenniva" aria-hidden="true"></div>
+    <h2 id="nivarubrik">Snyggt!</h2>
+    <p class="slutrad" id="nivarad"></p>
+    <button class="spela-knapp" id="fortsattknapp">Fortsätt</button>
+  </div>
+</section>
+
+<section class="slut" id="slut" hidden>
+  <div class="slut-inner">
+    <div class="kotten-ram" id="kottenslut" aria-hidden="true"></div>
+    <h2 id="slutrubrik">Alla nivåer är klara!</h2>
+    <p class="slutstjarnor" id="slutstjarnor">★ 0 av 15</p>
+    <p class="slutrad" id="slutrad"></p>
+    <button class="spela-knapp" id="igenknapp">Spela igen</button>
+  </div>
+</section>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
