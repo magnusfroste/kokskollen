@@ -231,6 +231,8 @@
     el.niva.hidden = true; el.slut.hidden = true; el.start.hidden = true;
     el.hud.hidden = false; el.spela.hidden = false;
     if (window.skolappar && window.skolappar.event) window.skolappar.event("level", n + 1);
+    tyst();
+    säg(D.NIVAER[n].intro);
     visaUppgift();
   }
 
